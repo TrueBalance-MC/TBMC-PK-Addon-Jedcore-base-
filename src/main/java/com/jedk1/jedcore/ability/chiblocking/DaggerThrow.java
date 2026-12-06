@@ -6,20 +6,26 @@ import com.jedk1.jedcore.JedCore;
 import com.jedk1.jedcore.configuration.JedCoreConfig;
 import com.jedk1.jedcore.util.AbilitySelector;
 import com.jedk1.jedcore.util.EntityTags;
+import com.jedk1.jedcore.util.ItemsAdderHook;
+import com.jedk1.jedcore.util.ThrownKnife;
 import com.projectkorra.projectkorra.BendingPlayer;
 import com.projectkorra.projectkorra.ability.AddonAbility;
-import com.projectkorra.projectkorra.ability.ChiAbility;
 import com.projectkorra.projectkorra.ability.CoreAbility;
 import com.projectkorra.projectkorra.ability.util.Collision;
 import com.projectkorra.projectkorra.attribute.Attribute;
 import com.projectkorra.projectkorra.region.RegionProtection;
+import com.projectkorra.projectkorra.util.ChatUtil;
 import com.projectkorra.projectkorra.util.DamageHandler;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
@@ -27,7 +33,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-public class DaggerThrow extends ChiAbility implements AddonAbility {
+public class DaggerThrow extends WarriorAbility implements AddonAbility {
 	private static final List<AbilityInteraction> INTERACTIONS = new ArrayList<>();
 
 	private final List<Arrow> arrows = new ArrayList<>();
@@ -46,6 +52,12 @@ public class DaggerThrow extends ChiAbility implements AddonAbility {
 	private long cooldown;
 	@Attribute("MaxShots")
 	private int maxShots;
+	private String knifeItem;
+	@Attribute("Knife" + Attribute.DAMAGE)
+	private double knifeDamage;
+	@Attribute("Knife" + Attribute.SPEED)
+	private double knifeSpeed;
+	private int knifeRange;
 
 	public DaggerThrow(Player player) {
 		super(player);
@@ -83,6 +95,10 @@ public class DaggerThrow extends ChiAbility implements AddonAbility {
 		damage = config.getDouble("Abilities.Chi.DaggerThrow.Damage");
 		requireArrows = config.getBoolean("Abilities.Chi.DaggerThrow.RequireArrows");
 		allowPickup = config.getBoolean("Abilities.Chi.DaggerThrow.AllowPickup");
+		knifeItem = config.getString("Abilities.Chi.DaggerThrow.ThrowingKnife.Item");
+		knifeDamage = config.getDouble("Abilities.Chi.DaggerThrow.ThrowingKnife.Damage");
+		knifeSpeed = config.getDouble("Abilities.Chi.DaggerThrow.ThrowingKnife.Speed");
+		knifeRange = config.getInt("Abilities.Chi.DaggerThrow.ThrowingKnife.Range");
 
 		loadInteractions();
 	}
@@ -120,6 +136,21 @@ public class DaggerThrow extends ChiAbility implements AddonAbility {
 	}
 
 	private void shootArrow() {
+		if (ItemsAdderHook.is(player.getInventory().getItemInMainHand(), knifeItem)) {
+			throwKnife();
+			return;
+		}
+
+		// Each dagger uses up an arrow. Without one there's nothing to throw.
+		if (requireArrows && player.getGameMode() != GameMode.CREATIVE && !JCMethods.removeItemFromInventory(player, Material.ARROW, 1)) {
+			ChatUtil.sendActionBar(Component.text("You need arrows to throw daggers.", NamedTextColor.RED), player);
+			if (shots <= 1) {
+				// Nothing was thrown, so don't put the ability on cooldown.
+				remove();
+			}
+			return;
+		}
+
 		shots++;
 		Location location = player.getEyeLocation();
 
@@ -127,8 +158,6 @@ public class DaggerThrow extends ChiAbility implements AddonAbility {
 				add(location.getDirection().multiply(2.5)).
 				toLocation(location.getWorld()).toVector().
 				subtract(player.getEyeLocation().toVector());
-
-		if (requireArrows) JCMethods.removeItemFromInventory(player, Material.ARROW, 1);
 
 		Arrow arrow = player.launchProjectile(Arrow.class);
 		arrow.setVelocity(vector);
@@ -142,6 +171,28 @@ public class DaggerThrow extends ChiAbility implements AddonAbility {
 		}
 
 		arrows.add(arrow);
+		endTime = System.currentTimeMillis() + 500;
+		bPlayer.addCooldown("DaggerThrowShot", 100);
+	}
+
+	/**
+	 * Throws one of the throwing knives the player is holding instead of a dagger. Knives hit harder, and drop on the
+	 * ground to be picked back up if they miss.
+	 */
+	private void throwKnife() {
+		ItemStack knife = ThrownKnife.takeFromHand(player, 1);
+		if (knife == null) return;
+
+		shots++;
+		Location origin = player.getEyeLocation().add(player.getEyeLocation().getDirection().multiply(0.6));
+		Vector velocity = player.getEyeLocation().getDirection().multiply(knifeSpeed);
+		int maxTicks = (int) Math.ceil(knifeRange / Math.max(0.1, knifeSpeed));
+		ThrownKnife.launch(this, player, knife, origin, velocity, maxTicks, (thrown, target) -> {
+			target.setNoDamageTicks(0);
+			DamageHandler.damageEntity(target, knifeDamage, this);
+			applyInteractions(target);
+		});
+
 		endTime = System.currentTimeMillis() + 500;
 		bPlayer.addCooldown("DaggerThrowShot", 100);
 	}
@@ -162,20 +213,25 @@ public class DaggerThrow extends ChiAbility implements AddonAbility {
 			arrow.remove();
 		}
 
+		DaggerThrow daggerThrow = CoreAbility.getAbility(shooter, DaggerThrow.class);
+		if (daggerThrow != null) {
+			daggerThrow.applyInteractions(entity);
+		}
+	}
+
+	/**
+	 * Counts a hit on a player and interrupts their abilities once enough daggers have hit them.
+	 */
+	private void applyInteractions(LivingEntity entity) {
 		if (!(entity instanceof Player target)) {
 			return;
 		}
 
-		DaggerThrow daggerThrow = CoreAbility.getAbility(shooter, DaggerThrow.class);
-		if (daggerThrow == null) {
-			return;
-		}
-
-		daggerThrow.hits++;
+		hits++;
 		BendingPlayer targetBPlayer = BendingPlayer.getBendingPlayer(target);
 
 		for (AbilityInteraction interaction : INTERACTIONS) {
-			if (!interaction.enabled || daggerThrow.hits < interaction.hitRequirement) {
+			if (!interaction.enabled || hits < interaction.hitRequirement) {
 				continue;
 			}
 
@@ -206,7 +262,9 @@ public class DaggerThrow extends ChiAbility implements AddonAbility {
 
 	@Override
 	public List<Location> getLocations() {
-		return arrows.stream().map(Arrow::getLocation).collect(Collectors.toList());
+		List<Location> locations = arrows.stream().map(Arrow::getLocation).collect(Collectors.toList());
+		locations.addAll(ThrownKnife.getLocations(this));
+		return locations;
 	}
 
 	@Override

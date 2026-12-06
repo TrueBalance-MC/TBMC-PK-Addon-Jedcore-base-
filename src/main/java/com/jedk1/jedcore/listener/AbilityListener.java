@@ -11,6 +11,11 @@ import com.jedk1.jedcore.ability.airbending.spiritualprojection.SpiritualProject
 import com.jedk1.jedcore.ability.avatar.SpiritBeam;
 import com.jedk1.jedcore.ability.avatar.elementsphere.ElementSphere;
 import com.jedk1.jedcore.ability.chiblocking.DaggerThrow;
+import com.jedk1.jedcore.ability.chiblocking.FocusStance;
+import com.jedk1.jedcore.ability.chiblocking.KnifeFan;
+import com.jedk1.jedcore.ability.chiblocking.Parry;
+import com.jedk1.jedcore.ability.chiblocking.Redirect;
+import com.jedk1.jedcore.ability.chiblocking.Swordplay;
 import com.jedk1.jedcore.ability.earthbending.EarthKick;
 import com.jedk1.jedcore.ability.earthbending.EarthLine;
 import com.jedk1.jedcore.ability.earthbending.EarthShard;
@@ -378,6 +383,15 @@ public class AbilityListener implements Listener {
 				if (abilClass.equals(DaggerThrow.class)) {
 					new DaggerThrow(player);
 				}
+				if (abilClass.equals(KnifeFan.class)) {
+					new KnifeFan(player);
+				}
+				if (abilClass.equals(FocusStance.class)) {
+					new FocusStance(player);
+				}
+				if (abilClass.equals(Redirect.class)) {
+					Redirect.tryRedirect(player, null);
+				}
 			}
 
 			if (coreAbil instanceof AvatarAbility) {
@@ -538,6 +552,15 @@ public class AbilityListener implements Listener {
 				}
 			}
 
+			if (coreAbil instanceof ChiAbility && bPlayer.isElementToggled(Element.CHI)) {
+				if (GeneralMethods.isWeapon(player.getInventory().getItemInMainHand().getType()) && !ProjectKorra.plugin.getConfig().getBoolean("Properties.Chi.CanBendWithWeapons")) {
+					return;
+				}
+				if (abilClass.equals(Parry.class)) {
+					new Parry(player);
+				}
+			}
+
 			if (coreAbil instanceof WaterAbility && bPlayer.isElementToggled(Element.WATER)) {
 				if (GeneralMethods.isWeapon(player.getInventory().getItemInMainHand().getType()) && !ProjectKorra.plugin.getConfig().getBoolean("Properties.Water.CanBendWithWeapons")) {
 					return;
@@ -615,6 +638,19 @@ public class AbilityListener implements Listener {
 				event.setDamage(0.0D);
 				player.playSound(player.getLocation(), Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, 1.0f);
 			}
+		}
+	}
+
+	@EventHandler(priority = EventPriority.NORMAL)
+	public void onSwordplayRightClick(PlayerInteractEvent event) {
+		if (event.getHand() != EquipmentSlot.HAND) return;
+		if (event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+		// Don't swing at doors, chests and the like.
+		if (event.getClickedBlock() != null && GeneralMethods.isInteractable(event.getClickedBlock())) return;
+
+		BendingPlayer bPlayer = BendingPlayer.getBendingPlayer(event.getPlayer());
+		if (bPlayer != null && bPlayer.getBoundAbility() instanceof Swordplay && bPlayer.isElementToggled(Element.CHI)) {
+			Swordplay.rightClick(event.getPlayer());
 		}
 	}
 

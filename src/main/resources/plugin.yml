@@ -3,6 +3,7 @@ main: com.jedk1.jedcore.JedCore
 version: ${project.version}
 authors: ['jedk1']
 depend: ['ProjectKorra']
+softdepend: ['ItemsAdder']
 api-version: '26.2'
 permissions:
   #OP permissions
@@ -109,3 +110,11 @@ permissions:
     children:
       bending.ability.Backstab: true
       bending.ability.DaggerThrow: true
+      bending.ability.KnifeFan: true
+      bending.ability.Swordplay: true
+      bending.ability.Parry: true
+      bending.ability.PressurePoint: true
+      bending.ability.FocusStance: true
+      bending.ability.Redirect: true
+      bending.ability.WallKick: true
+      bending.chi.warrior: true

@@ -16,6 +16,7 @@ import com.jedk1.jedcore.ability.waterbending.BloodRipSource;
 import com.jedk1.jedcore.command.Commands;
 import com.jedk1.jedcore.configuration.JedCoreConfig;
 import com.jedk1.jedcore.listener.AbilityListener;
+import com.jedk1.jedcore.listener.ChiListener;
 import com.jedk1.jedcore.listener.CommandListener;
 import com.jedk1.jedcore.listener.JCListener;
 import com.projectkorra.projectkorra.ability.CoreAbility;
@@ -37,6 +38,8 @@ public class JedCore extends JavaPlugin {
 		plugin = this;
 		JedCore.log = this.getLogger();
 		new JedCoreConfig(this);
+		// Custom elements must exist before the abilities that use them are registered.
+		JedCoreElements.init();
 
 		logDebug = JedCoreConfig.getConfig((World)null).getBoolean("Properties.LogDebug");
 		
@@ -48,6 +51,7 @@ public class JedCore extends JavaPlugin {
 		getServer().getPluginManager().registerEvents(new AbilityListener(this), this);
 		getServer().getPluginManager().registerEvents(new CommandListener(this), this);
 		getServer().getPluginManager().registerEvents(new JCListener(this), this);
+		getServer().getPluginManager().registerEvents(new ChiListener(), this);
 		getServer().getPluginManager().registerEvents(new ChiRestrictor(), this);
 		getServer().getScheduler().scheduleSyncRepeatingTask(this, new JCManager(this), 0, 1);
 
@@ -107,6 +111,7 @@ public class JedCore extends JavaPlugin {
 	public void onDisable() {
 		RegenTempBlock.revertAll();
 		BloodRipSource.removeAll();
+		ThrownKnife.dropAll();
 	}
 
 	public static void logDebug(String message) {

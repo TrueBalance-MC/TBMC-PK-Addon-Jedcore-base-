@@ -45,6 +45,7 @@ public class JedCoreConfig {
 		config.addDefault("Properties.PerWorldConfig", true);
 		config.addDefault("Properties.FireTickMethod", "larger");
 		config.addDefault("Properties.LogDebug", false);
+		config.addDefault("Chat.Colors.Warrior", "#d9a441");
 
 		config.addDefault("Properties.ChiRestrictor.Enabled", false);
 		config.addDefault("Properties.ChiRestrictor.ResetCooldown", true);
@@ -1070,13 +1071,14 @@ public class JedCoreConfig {
 		
 		config.addDefault("Abilities.Chi.DaggerThrow.Enabled", true);
 		config.addDefault("Abilities.Chi.DaggerThrow.Description", "With this ability bound, Left-Click in "
-				+ "rapid succession to shoot arrows out of your inventory at your target!");
+				+ "rapid succession to shoot arrows out of your inventory at your target! Hold throwing knives to throw "
+				+ "them instead; they hit harder, and can be picked back up if they miss.");
 		config.addDefault("Abilities.Chi.DaggerThrow.Cooldown", 3000);
 		config.addDefault("Abilities.Chi.DaggerThrow.MaxDaggers.Enabled", true);
 		config.addDefault("Abilities.Chi.DaggerThrow.MaxDaggers.Amount", 6);
 		config.addDefault("Abilities.Chi.DaggerThrow.Damage", 1.0);
 		config.addDefault("Abilities.Chi.DaggerThrow.ParticleTrail", true);
-		config.addDefault("Abilities.Chi.DaggerThrow.RequireArrows", false);
+		config.addDefault("Abilities.Chi.DaggerThrow.RequireArrows", true);
 		config.addDefault("Abilities.Chi.DaggerThrow.AllowPickup", false);
 		config.addDefault("Abilities.Chi.DaggerThrow.AbilityCollisionRadius", 0.5);
 		config.addDefault("Abilities.Chi.DaggerThrow.Interactions.WaterSpout.Enabled", true);
@@ -1085,6 +1087,84 @@ public class JedCoreConfig {
 		config.addDefault("Abilities.Chi.DaggerThrow.Interactions.AirSpout.Enabled", true);
 		config.addDefault("Abilities.Chi.DaggerThrow.Interactions.AirSpout.Cooldown", 1000);
 		config.addDefault("Abilities.Chi.DaggerThrow.Interactions.AirSpout.HitsRequired", 1);
+		config.addDefault("Abilities.Chi.DaggerThrow.ThrowingKnife.Item", "tbmcia:throwing_knife");
+		config.addDefault("Abilities.Chi.DaggerThrow.ThrowingKnife.Damage", 3.0);
+		config.addDefault("Abilities.Chi.DaggerThrow.ThrowingKnife.Speed", 1.8);
+		config.addDefault("Abilities.Chi.DaggerThrow.ThrowingKnife.Range", 30);
+
+		config.addDefault("Abilities.Chi.KnifeFan.Enabled", true);
+		config.addDefault("Abilities.Chi.KnifeFan.Description", "Hold a stack of throwing knives and Left-Click to throw "
+				+ "a fan of them in front of you. Every knife thrown is used up, but knives that miss can be picked back up. "
+				+ "The more Positive Jing you have, the more knives you throw and the harder they hit.");
+		config.addDefault("Abilities.Chi.KnifeFan.Cooldown", 6000);
+		config.addDefault("Abilities.Chi.KnifeFan.Damage", 2.0);
+		config.addDefault("Abilities.Chi.KnifeFan.Speed", 1.6);
+		config.addDefault("Abilities.Chi.KnifeFan.Knives", 5);
+		config.addDefault("Abilities.Chi.KnifeFan.MinimumKnives", 2);
+		config.addDefault("Abilities.Chi.KnifeFan.SpreadAngle", 60.0);
+		config.addDefault("Abilities.Chi.KnifeFan.Range", 25);
+
+		config.addDefault("Abilities.Chi.Swordplay.Enabled", true);
+		config.addDefault("Abilities.Chi.Swordplay.Description", "Fight with a sword in your main hand and nothing in your "
+				+ "off-hand. Right-Click while airborne to lunge forward and strike the first creature in your path. Right-Click "
+				+ "while on the ground for a free sweep in front of you, which deals less damage but doesn't use the lunge's cooldown.");
+		config.addDefault("Abilities.Chi.Swordplay.Cooldown", 5000);
+		config.addDefault("Abilities.Chi.Swordplay.Damage", 6.0);
+		config.addDefault("Abilities.Chi.Swordplay.Lunge.Speed", 1.4);
+		config.addDefault("Abilities.Chi.Swordplay.Lunge.Duration", 500);
+		config.addDefault("Abilities.Chi.Swordplay.Lunge.Knockback", 0.8);
+		config.addDefault("Abilities.Chi.Swordplay.Sweep.DamageMultiplier", 0.5);
+		config.addDefault("Abilities.Chi.Swordplay.Sweep.Range", 3.0);
+		config.addDefault("Abilities.Chi.Swordplay.Sweep.Angle", 120.0);
+		config.addDefault("Abilities.Chi.Swordplay.Sweep.Cooldown", 600);
+
+		config.addDefault("Abilities.Chi.Parry.Enabled", true);
+		config.addDefault("Abilities.Chi.Parry.Description", "Tap Sneak to raise your guard for a moment. The next melee "
+				+ "hit or projectile from in front of you is blocked, and a melee attacker is staggered. Bending can't be parried. "
+				+ "A successful parry has a shorter cooldown.");
+		config.addDefault("Abilities.Chi.Parry.Cooldown", 4000);
+		config.addDefault("Abilities.Chi.Parry.SuccessCooldown", 1500);
+		config.addDefault("Abilities.Chi.Parry.Window", 500);
+		config.addDefault("Abilities.Chi.Parry.MaxAngle", 120.0);
+		config.addDefault("Abilities.Chi.Parry.Stagger.Knockback", 0.8);
+		config.addDefault("Abilities.Chi.Parry.Stagger.Duration", 1500);
+		config.addDefault("Abilities.Chi.Parry.Stagger.Slowness", 2);
+
+		config.addDefault("Abilities.Chi.PressurePoint.Enabled", true);
+		config.addDefault("Abilities.Chi.PressurePoint.Description", "Strike a player to hit a pressure point, sealing "
+				+ "the ability in the slot they're holding so they can't use it for a few seconds.");
+		config.addDefault("Abilities.Chi.PressurePoint.Cooldown", 8000);
+		config.addDefault("Abilities.Chi.PressurePoint.SealDuration", 4000);
+
+		config.addDefault("Abilities.Chi.FocusStance.Enabled", true);
+		config.addDefault("Abilities.Chi.FocusStance.Description", "The Neutral Jing stance. Left-Click to toggle it. While "
+				+ "focused you move slower, but the first attack that would hit you is sidestepped entirely, ending the stance.");
+		config.addDefault("Abilities.Chi.FocusStance.Cooldown", 6000);
+		config.addDefault("Abilities.Chi.FocusStance.Duration", 15000);
+		config.addDefault("Abilities.Chi.FocusStance.Slowness", 1);
+		config.addDefault("Abilities.Chi.FocusStance.SidestepPower", 0.9);
+
+		config.addDefault("Abilities.Chi.Redirect.Enabled", true);
+		config.addDefault("Abilities.Chi.Redirect.Description", "Left-Click shortly after someone attacks you, in melee or "
+				+ "with bending, to grab them and throw them in the direction you're looking. The faster they were moving, the "
+				+ "harder they're thrown.");
+		config.addDefault("Abilities.Chi.Redirect.Cooldown", 7000);
+		config.addDefault("Abilities.Chi.Redirect.Damage", 2.0);
+		config.addDefault("Abilities.Chi.Redirect.Range", 4.0);
+		config.addDefault("Abilities.Chi.Redirect.Window", 1500);
+		config.addDefault("Abilities.Chi.Redirect.ThrowPower", 1.4);
+		config.addDefault("Abilities.Chi.Redirect.ThrowHeight", 0.6);
+		config.addDefault("Abilities.Chi.Redirect.MomentumFactor", 1.0);
+
+		config.addDefault("Abilities.Chi.ChiCombo.WallKick.Enabled", true);
+		config.addDefault("Abilities.Chi.ChiCombo.WallKick.Description", "While in the air next to a wall, kick off it to "
+				+ "launch yourself up and away from it. You can steer a little with where you're looking.");
+		config.addDefault("Abilities.Chi.ChiCombo.WallKick.Cooldown", 1500);
+		config.addDefault("Abilities.Chi.ChiCombo.WallKick.HorizontalPower", 0.9);
+		config.addDefault("Abilities.Chi.ChiCombo.WallKick.VerticalPower", 0.85);
+		config.addDefault("Abilities.Chi.ChiCombo.WallKick.LookInfluence", 0.4);
+		config.addDefault("Abilities.Chi.ChiCombo.WallKick.Combination", Arrays.asList("SwiftKick:SHIFT_DOWN", "SwiftKick:SHIFT_UP", "SwiftKick:LEFT_CLICK"));
+		config.addDefault("Abilities.Chi.ChiCombo.WallKick.Instructions", "SwiftKick (Tap sneak) > SwiftKick (Left-click while airborne next to a wall)");
 
 		String[] invalidWallRun = {Material.BARRIER.name()};
 		config.addDefault("Abilities.Passives.WallRun.Enabled", true);
@@ -1112,6 +1192,12 @@ public class JedCoreConfig {
 		String fireBreathDescription = config.getString("Abilities.Fire.FireBreath.Description", "");
 		if (fireBreathDescription.contains("breath of color")) {
 			config.set("Abilities.Fire.FireBreath.Description", config.getDefaults().getString("Abilities.Fire.FireBreath.Description"));
+		}
+
+		// DaggerThrow's description now mentions throwing knives.
+		if (config.getString("Abilities.Chi.DaggerThrow.Description", "").equals("With this ability bound, Left-Click in "
+				+ "rapid succession to shoot arrows out of your inventory at your target!")) {
+			config.set("Abilities.Chi.DaggerThrow.Description", config.getDefaults().getString("Abilities.Chi.DaggerThrow.Description"));
 		}
 
 		// WaterFlow no longer has a maximum distance from its source.
@@ -1161,6 +1247,9 @@ public class JedCoreConfig {
 
 		//Chi
 		lang.addDefault("Abilities.Chi.DaggerThrow.DeathMessage", "{victim} got stabbed too many times from {attacker}'s {ability}");
+		lang.addDefault("Abilities.Chi.KnifeFan.DeathMessage", "{victim} was cut down by {attacker}'s {ability}");
+		lang.addDefault("Abilities.Chi.Swordplay.DeathMessage", "{victim} was run through by {attacker}'s {ability}");
+		lang.addDefault("Abilities.Chi.Redirect.DeathMessage", "{victim} was thrown to the ground by {attacker}'s {ability}");
 		lang.addDefault("Abilities.Chi.Backstab.DeathMessage", "{victim} fell victim to {attacker}'s {ability}");
 
 		//Avatar

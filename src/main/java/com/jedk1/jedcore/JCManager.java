@@ -7,6 +7,7 @@ import com.jedk1.jedcore.ability.waterbending.HealingWaters;
 import com.jedk1.jedcore.ability.waterbending.passive.IcePassive;
 import com.jedk1.jedcore.util.RegenTempBlock;
 import com.jedk1.jedcore.util.ThrownEntityTracker;
+import com.jedk1.jedcore.util.ThrownKnife;
 import org.bukkit.Bukkit;
 
 public class JCManager implements Runnable {
@@ -25,6 +26,7 @@ public class JCManager implements Runnable {
 		IceWall.progressAll();
 		ThrownEntityTracker.updateAll();
 		BloodRipSource.updateAll();
+		ThrownKnife.updateAll();
 		
 		RegenTempBlock.manage();
 	}

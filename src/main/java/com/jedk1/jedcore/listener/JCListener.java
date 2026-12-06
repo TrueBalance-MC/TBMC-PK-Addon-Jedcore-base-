@@ -4,6 +4,8 @@ import com.jedk1.jedcore.JCMethods;
 import com.jedk1.jedcore.JedCore;
 import com.jedk1.jedcore.ability.chiblocking.Backstab;
 import com.jedk1.jedcore.ability.chiblocking.DaggerThrow;
+import com.jedk1.jedcore.ability.chiblocking.PressurePoint;
+import com.jedk1.jedcore.ability.chiblocking.Redirect;
 import com.jedk1.jedcore.ability.earthbending.EarthSurf;
 import com.jedk1.jedcore.ability.earthbending.LavaDisc;
 import com.jedk1.jedcore.ability.earthbending.MetalFragments;
@@ -70,7 +72,8 @@ public class JCListener implements Listener {
 		Player abilityPlayer = event.getAbility().getPlayer();
 		if (abilityPlayer != null && (!MetalCablesGrab.canUseWhileGrabbed(abilityPlayer, event.getAbility())
 				|| !SpiritualDrain.canUseWhileDrained(abilityPlayer, event.getAbility())
-				|| !SpiritForm.canUseWhileSpirit(abilityPlayer, event.getAbility()))) {
+				|| !SpiritForm.canUseWhileSpirit(abilityPlayer, event.getAbility())
+				|| !PressurePoint.canUseWhileSealed(abilityPlayer, event.getAbility()))) {
 			event.setCancelled(true);
 			return;
 		}
@@ -126,6 +129,7 @@ public class JCListener implements Listener {
 	@EventHandler
 	public void onQuit(PlayerQuitEvent event) {
 		SpiritualProjection.clearEnergy(event.getPlayer());
+		Redirect.clear(event.getPlayer());
 	}
 
 	@EventHandler(priority = EventPriority.NORMAL)
