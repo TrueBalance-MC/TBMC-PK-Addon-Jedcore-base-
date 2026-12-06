@@ -153,7 +153,7 @@ public class SpiritualDrain extends SpiritualProjectionSubAbility {
 			// Only restore if they weren't drained again in the meantime.
 			if (restore != null && restore <= System.currentTimeMillis()) {
 				DRAINED.remove(target.getUniqueId());
-				if (target.isOnline()) {
+				if (GeneralMethods.isOnline(target)) {
 					target.sendMessage(Component.text("Your spiritual energy has been restored.", NamedTextColor.GRAY, TextDecoration.BOLD));
 				}
 			}

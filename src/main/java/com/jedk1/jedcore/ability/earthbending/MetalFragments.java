@@ -224,7 +224,7 @@ public class MetalFragments extends MetalAbility implements AddonAbility {
 	}
 
 	public void progress() {
-		if (player == null || player.isDead() || !player.isOnline()) {
+		if (player == null || player.isDead() || !GeneralMethods.isOnline(player)) {
 			remove();
 			return;
 		}
@@ -345,7 +345,7 @@ public class MetalFragments extends MetalAbility implements AddonAbility {
 		dropSources();
 		removeFragments();
 		removeDeadItems();
-		if (player.isOnline()) {
+		if (GeneralMethods.isOnline(player)) {
 			bPlayer.addCooldown(this);
 		}
 		super.remove();

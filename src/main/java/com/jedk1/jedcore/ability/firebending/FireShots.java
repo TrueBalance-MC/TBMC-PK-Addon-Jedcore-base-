@@ -116,7 +116,7 @@ public class FireShots extends FireAbility implements AddonAbility {
 		}
 
 		public boolean progress() {
-			if (player.isDead() || !player.isOnline()) {
+			if (player.isDead() || !GeneralMethods.isOnline(player)) {
 				return false;
 			}
 			if (distanceTravelled >= range) {
@@ -209,7 +209,7 @@ public class FireShots extends FireAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (player.isDead() || !player.isOnline()) {
+		if (player.isDead() || !GeneralMethods.isOnline(player)) {
 			remove();
 			return;
 		}

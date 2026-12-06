@@ -1,5 +1,6 @@
 package com.jedk1.jedcore.ability.earthbending;
 
+import com.projectkorra.projectkorra.GeneralMethods;
 import com.jedk1.jedcore.JedCore;
 import com.jedk1.jedcore.configuration.JedCoreConfig;
 import com.projectkorra.projectkorra.ability.AddonAbility;
@@ -58,7 +59,7 @@ public class MetalArmor extends EarthAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (player == null || !player.isOnline() || player.isDead()) {
+		if (player == null || !GeneralMethods.isOnline(player) || player.isDead()) {
 			remove();
 			return;
 		}

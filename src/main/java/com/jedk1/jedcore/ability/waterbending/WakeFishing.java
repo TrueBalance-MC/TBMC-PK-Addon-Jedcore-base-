@@ -1,5 +1,6 @@
 package com.jedk1.jedcore.ability.waterbending;
 
+import com.projectkorra.projectkorra.GeneralMethods;
 import com.jedk1.jedcore.JedCore;
 import com.jedk1.jedcore.configuration.JedCoreConfig;
 import com.jedk1.jedcore.event.WakeFishingCatchEvent;
@@ -131,7 +132,7 @@ public class WakeFishing extends WaterAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (player.isDead() || !player.isOnline() || !player.isSneaking()) {
+		if (player.isDead() || !GeneralMethods.isOnline(player) || !player.isSneaking()) {
 			remove();
 			return;
 		}

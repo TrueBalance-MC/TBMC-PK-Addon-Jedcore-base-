@@ -151,7 +151,7 @@ public class MagmaBlast extends LavaAbility implements AddonAbility, ComboAbilit
 	@Override
 	public void progress() {
 		stopFiring = false;
-		if (player == null || !player.isOnline() || player.isDead()) {
+		if (player == null || !GeneralMethods.isOnline(player) || player.isDead()) {
 			remove();
 			return;
 		}

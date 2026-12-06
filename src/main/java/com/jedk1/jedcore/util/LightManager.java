@@ -1,5 +1,6 @@
 package com.jedk1.jedcore.util;
 
+import com.projectkorra.projectkorra.GeneralMethods;
 import com.projectkorra.projectkorra.ProjectKorra;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -164,7 +165,7 @@ public class LightManager {
         double maxDistanceSquared = Math.pow(Bukkit.getServer().getViewDistance() * 16, 2);
 
         observers.stream()
-                .filter(player -> player != null && player.isOnline() && !player.isDead() && player.getWorld().equals(targetWorld))
+                .filter(player -> player != null && GeneralMethods.isOnline(player) && !player.isDead() && player.getWorld().equals(targetWorld))
                 .filter(player -> player.getLocation().distanceSquared(location) <= maxDistanceSquared)
                 .forEach(player -> blockChangeQueue.add(new BlockChange(player, location, lightData)));
     }

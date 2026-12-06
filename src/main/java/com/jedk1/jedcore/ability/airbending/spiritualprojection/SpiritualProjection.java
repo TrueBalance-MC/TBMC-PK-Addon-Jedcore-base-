@@ -1,5 +1,6 @@
 package com.jedk1.jedcore.ability.airbending.spiritualprojection;
 
+import com.projectkorra.projectkorra.GeneralMethods;
 import com.jedk1.jedcore.JedCore;
 import com.jedk1.jedcore.configuration.JedCoreConfig;
 import com.projectkorra.projectkorra.Element;
@@ -75,7 +76,7 @@ public class SpiritualProjection extends SpiritualAbility implements AddonAbilit
 
 	@Override
 	public void progress() {
-		if (!player.isOnline() || player.isDead() || !bPlayer.canBendIgnoreBindsCooldowns(this)) {
+		if (!GeneralMethods.isOnline(player) || player.isDead() || !bPlayer.canBendIgnoreBindsCooldowns(this)) {
 			remove();
 			return;
 		}
@@ -162,7 +163,7 @@ public class SpiritualProjection extends SpiritualAbility implements AddonAbilit
 			player.hideBossBar(energyBar);
 		}
 		MultiAbilityManager.unbindMultiAbility(player);
-		if (player.isOnline()) {
+		if (GeneralMethods.isOnline(player)) {
 			bPlayer.addCooldown(this);
 		}
 	}

@@ -101,7 +101,7 @@ public class LavaFlux extends LavaAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (player == null || !player.isOnline()) {
+		if (player == null || !GeneralMethods.isOnline(player)) {
 			remove();
 			return;
 		}

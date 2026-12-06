@@ -74,7 +74,7 @@ public class AirSlam extends AirAbility implements AddonAbility, ComboAbility {
 
 	@Override
 	public void progress() {
-		if (player == null || player.isDead() || !player.isOnline()) {
+		if (player == null || player.isDead() || !GeneralMethods.isOnline(player)) {
 			remove();
 			return;
 		}

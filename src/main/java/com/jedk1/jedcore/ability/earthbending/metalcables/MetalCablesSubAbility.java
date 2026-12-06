@@ -55,7 +55,7 @@ public abstract class MetalCablesSubAbility extends MetalAbility implements Addo
 	 * Common checks shared by every cable. Returns false if the cable was removed.
 	 */
 	protected boolean isStillValid() {
-		if (!player.isOnline() || player.isDead() || parent == null || parent.isRemoved()) {
+		if (!GeneralMethods.isOnline(player) || player.isDead() || parent == null || parent.isRemoved()) {
 			remove();
 			return false;
 		}

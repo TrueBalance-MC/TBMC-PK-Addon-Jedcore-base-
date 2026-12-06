@@ -76,7 +76,7 @@ public class AirPunch extends AirAbility implements AddonAbility {
 	public void progress() {
 		progressShots();
 
-		if (player.isDead() || !player.isOnline()) {
+		if (player.isDead() || !GeneralMethods.isOnline(player)) {
 			remove();
 			return;
 		}
@@ -92,7 +92,7 @@ public class AirPunch extends AirAbility implements AddonAbility {
 	}
 
 	private void prepareRemove() {
-		if (player.isOnline() && !bPlayer.isOnCooldown(this)) {
+		if (GeneralMethods.isOnline(player) && !bPlayer.isOnCooldown(this)) {
 			bPlayer.addCooldown(this);
 		}
 

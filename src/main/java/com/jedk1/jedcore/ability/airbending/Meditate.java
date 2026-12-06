@@ -1,5 +1,6 @@
 package com.jedk1.jedcore.ability.airbending;
 
+import com.projectkorra.projectkorra.GeneralMethods;
 import com.jedk1.jedcore.JCMethods;
 import com.jedk1.jedcore.JedCore;
 import com.jedk1.jedcore.configuration.JedCoreConfig;
@@ -60,7 +61,7 @@ public class Meditate extends SpiritualAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (player.isDead() || !player.isOnline()) {
+		if (player.isDead() || !GeneralMethods.isOnline(player)) {
 			remove();
 			return;
 		}

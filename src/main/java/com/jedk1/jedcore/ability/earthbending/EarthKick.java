@@ -1,5 +1,6 @@
 package com.jedk1.jedcore.ability.earthbending;
 
+import com.projectkorra.projectkorra.GeneralMethods;
 import com.jedk1.jedcore.JedCore;
 import com.jedk1.jedcore.collision.AABB;
 import com.jedk1.jedcore.collision.CollisionDetector;
@@ -136,7 +137,7 @@ public class EarthKick extends EarthAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (player.isDead() || !player.isOnline()) {
+		if (player.isDead() || !GeneralMethods.isOnline(player)) {
 			remove();
 			return;
 		}

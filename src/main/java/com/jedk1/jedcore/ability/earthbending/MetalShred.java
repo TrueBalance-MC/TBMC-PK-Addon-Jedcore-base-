@@ -240,7 +240,7 @@ public class MetalShred extends MetalAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (!player.isOnline() || player.isDead()) {
+		if (!GeneralMethods.isOnline(player) || player.isDead()) {
 			remove();
 			return;
 		}

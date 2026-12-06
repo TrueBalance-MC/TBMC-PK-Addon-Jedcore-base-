@@ -211,7 +211,7 @@ public class EarthShard extends EarthAbility implements AddonAbility {
 	}
 
 	public void progress() {
-		if (player == null || !player.isOnline() || player.isDead()) {
+		if (player == null || !GeneralMethods.isOnline(player) || player.isDead()) {
 			remove();
 			return;
 		}
@@ -305,7 +305,7 @@ public class EarthShard extends EarthAbility implements AddonAbility {
 
 		isThrown = true;
 
-		if (player.isOnline()) {
+		if (GeneralMethods.isOnline(player)) {
 			bPlayer.addCooldown(this);
 		}
 	}

@@ -1,5 +1,6 @@
 package com.jedk1.jedcore.ability.airbending.spiritualprojection;
 
+import com.projectkorra.projectkorra.GeneralMethods;
 import com.jedk1.jedcore.JedCore;
 import com.jedk1.jedcore.configuration.JedCoreConfig;
 import com.projectkorra.projectkorra.ability.AddonAbility;
@@ -23,7 +24,7 @@ public abstract class SpiritualProjectionSubAbility extends SpiritualAbility imp
 	 * Common checks shared by every mode. Returns false if the ability was removed.
 	 */
 	protected boolean isStillValid() {
-		if (!player.isOnline() || player.isDead() || parent == null || parent.isRemoved()) {
+		if (!GeneralMethods.isOnline(player) || player.isDead() || parent == null || parent.isRemoved()) {
 			remove();
 			return false;
 		}

@@ -281,7 +281,7 @@ public class BloodPuppet extends BloodAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (player == null || !player.isOnline() || player.isDead()) {
+		if (player == null || !GeneralMethods.isOnline(player) || player.isDead()) {
 			remove();
 			return;
 		}
@@ -300,7 +300,7 @@ public class BloodPuppet extends BloodAbility implements AddonAbility {
 			return;
 		}
 
-		if ((puppet instanceof Player && !((Player) puppet).isOnline()) || puppet.isDead()) {
+		if ((puppet instanceof Player && !GeneralMethods.isOnline((Player) puppet)) || puppet.isDead()) {
 			remove();
 			return;
 		}
@@ -328,10 +328,10 @@ public class BloodPuppet extends BloodAbility implements AddonAbility {
 
 	@Override
 	public void remove() {
-		if (player.isOnline()) {
+		if (GeneralMethods.isOnline(player)) {
 			bPlayer.addCooldown(this);
 		}
-		if (puppet instanceof Player && ((Player) puppet).isOnline()) {
+		if (puppet instanceof Player && GeneralMethods.isOnline((Player) puppet)) {
 			BendingPlayer.getBendingPlayer((Player) puppet).unblockChi();
 		}
 		super.remove();

@@ -112,7 +112,7 @@ public class SandBlast extends SandAbility implements AddonAbility {
 		if (!hasAbility(player, SandBlast.class)) {
 			return;
 		}
-		if (player.isDead() || !player.isOnline()) {
+		if (player.isDead() || !GeneralMethods.isOnline(player)) {
 			remove();
 			return;
 		}

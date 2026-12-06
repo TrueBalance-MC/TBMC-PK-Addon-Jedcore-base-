@@ -84,7 +84,7 @@ public class MetalHook extends MetalAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (player == null || !player.isOnline() || player.isDead()) {
+		if (player == null || !GeneralMethods.isOnline(player) || player.isDead()) {
 			removeAllArrows();
 			remove();
 			return;
@@ -179,7 +179,7 @@ public class MetalHook extends MetalAbility implements AddonAbility {
 
 	@Override
 	public void remove() {
-		if (player.isOnline()) {
+		if (GeneralMethods.isOnline(player)) {
 			bPlayer.addCooldown(this);
 		}
 

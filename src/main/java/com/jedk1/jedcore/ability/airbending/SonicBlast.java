@@ -97,7 +97,7 @@ public class SonicBlast extends AirAbility implements AddonAbility {
 	}
 
 	private boolean checkPlayerState() {
-		return !player.isDead() && player.isOnline();
+		return !player.isDead() && GeneralMethods.isOnline(player);
 	}
 
 	private boolean canStartAbility() {

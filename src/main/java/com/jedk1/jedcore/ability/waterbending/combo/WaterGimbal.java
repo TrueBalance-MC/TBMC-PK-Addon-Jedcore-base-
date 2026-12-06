@@ -134,7 +134,7 @@ public class WaterGimbal extends WaterAbility implements AddonAbility, ComboAbil
 
 	@Override
 	public void progress() {
-		if (player == null || player.isDead() || !player.isOnline() || !player.isSneaking()) {
+		if (player == null || player.isDead() || !GeneralMethods.isOnline(player) || !player.isSneaking()) {
 			remove();
 			return;
 		}
@@ -366,7 +366,7 @@ public class WaterGimbal extends WaterAbility implements AddonAbility, ComboAbil
 		if (source != null) {
 			source.revertBlock();
 		}
-		if (player.isOnline() && !initializing) {
+		if (GeneralMethods.isOnline(player) && !initializing) {
 			bPlayer.addCooldown(this);
 		}
 

@@ -83,7 +83,7 @@ public class SwiftStream extends FlightAbility implements AddonAbility, ComboAbi
 
 	@Override
 	public void progress() {
-		if (!player.isOnline() || player.isDead()) {
+		if (!GeneralMethods.isOnline(player) || player.isDead()) {
 			remove();
 			return;
 		}

@@ -90,7 +90,7 @@ public class BloodRip extends BloodAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (!player.isOnline() || player.isDead() || !bPlayer.canBendIgnoreCooldowns(this)) {
+		if (!GeneralMethods.isOnline(player) || player.isDead() || !bPlayer.canBendIgnoreCooldowns(this)) {
 			remove();
 			return;
 		}

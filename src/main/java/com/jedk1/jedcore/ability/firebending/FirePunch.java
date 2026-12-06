@@ -68,7 +68,7 @@ public class FirePunch extends FireAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (!player.isOnline() || player.isDead() || !bPlayer.canBend(this)) {
+		if (!GeneralMethods.isOnline(player) || player.isDead() || !bPlayer.canBend(this)) {
 			remove();
 			return;
 		}

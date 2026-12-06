@@ -120,7 +120,7 @@ public class FireComet extends FireAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (player == null || !player.isOnline() || player.isDead()) {
+		if (player == null || !GeneralMethods.isOnline(player) || player.isDead()) {
 			remove();
 			return;
 		}
@@ -367,7 +367,7 @@ public class FireComet extends FireAbility implements AddonAbility {
 
 	@Override
 	public void remove() {
-		if (player != null && player.isOnline() && isFired()) {
+		if (player != null && GeneralMethods.isOnline(player) && isFired()) {
 			bPlayer.addCooldown(this);
 		}
 

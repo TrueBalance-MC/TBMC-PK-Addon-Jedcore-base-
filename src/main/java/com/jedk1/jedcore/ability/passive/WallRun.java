@@ -108,7 +108,7 @@ public class WallRun extends ChiAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (player.isDead() || !player.isOnline() || player.isOnGround()) {
+		if (player.isDead() || !GeneralMethods.isOnline(player) || player.isOnGround()) {
 			remove();
 			return;
 		}

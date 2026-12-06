@@ -129,7 +129,7 @@ public class LavaDisc extends LavaAbility implements AddonAbility {
 	@Override
 	public void progress() {
 		if (this.removalPolicy.shouldRemove()) {
-			if (!player.isOnline()) {
+			if (!GeneralMethods.isOnline(player)) {
 				// Revert all of the lava blocks if the player goes offline.
 				for (Block block : trailBlocks) {
 					RegenTempBlock.revert(block);

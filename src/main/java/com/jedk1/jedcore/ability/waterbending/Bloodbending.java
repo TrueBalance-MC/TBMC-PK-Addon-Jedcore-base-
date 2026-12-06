@@ -112,8 +112,10 @@ public class Bloodbending extends BloodAbility implements AddonAbility {
 			} else {
 				location = GeneralMethods.getTargetedLocation(player, i, ElementalAbility.getTransparentMaterials());
 			}
-			entities = GeneralMethods.getEntitiesAroundPoint(location, 1.7);
-			entities.remove(player);
+			// Only creatures that can be bloodbent, so a dropped item, arrow or name hologram in front of the bender
+			// doesn't stop it finding the creature behind it
+			entities = GeneralMethods.getEntitiesAroundPoint(location, 1.7, entity -> entity instanceof LivingEntity
+					&& !(entity instanceof ArmorStand) && entity != player && GeneralMethods.getEntityFilter().test(entity));
 
 			if (!entities.isEmpty() && !entities.contains(player)) {
 				break;
@@ -198,7 +200,7 @@ public class Bloodbending extends BloodAbility implements AddonAbility {
 			remove();
 			return;
 		}
-		if (!player.isOnline() || player.isDead()) {
+		if (!GeneralMethods.isOnline(player) || player.isDead()) {
 			remove();
 			return;
 		}
@@ -210,7 +212,7 @@ public class Bloodbending extends BloodAbility implements AddonAbility {
 			remove();
 			return;
 		}
-		if ((victim instanceof Player) && !((Player) victim).isOnline()) {
+		if ((victim instanceof Player) && !GeneralMethods.isOnline((Player) victim)) {
 			remove();
 			return;
 		}
@@ -232,7 +234,7 @@ public class Bloodbending extends BloodAbility implements AddonAbility {
 
 	@Override
 	public void remove() {
-		if (player.isOnline()) {
+		if (GeneralMethods.isOnline(player)) {
 			bPlayer.addCooldown(this);
 		}
 		if (victim instanceof Player && victimBPlayer != null) {

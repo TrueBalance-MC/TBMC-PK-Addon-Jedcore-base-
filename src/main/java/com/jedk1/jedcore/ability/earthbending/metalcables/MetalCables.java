@@ -112,7 +112,7 @@ public class MetalCables extends MetalAbility implements AddonAbility, MultiAbil
 
 	@Override
 	public void progress() {
-		if (!player.isOnline() || player.isDead() || !bPlayer.canBendIgnoreBindsCooldowns(this)) {
+		if (!GeneralMethods.isOnline(player) || player.isDead() || !bPlayer.canBendIgnoreBindsCooldowns(this)) {
 			remove();
 			return;
 		}
@@ -298,7 +298,7 @@ public class MetalCables extends MetalAbility implements AddonAbility, MultiAbil
 		}
 
 		MultiAbilityManager.unbindMultiAbility(player);
-		if (player.isOnline()) {
+		if (GeneralMethods.isOnline(player)) {
 			bPlayer.addCooldown(this);
 			playMetalbendingSound(player.getEyeLocation());
 		}

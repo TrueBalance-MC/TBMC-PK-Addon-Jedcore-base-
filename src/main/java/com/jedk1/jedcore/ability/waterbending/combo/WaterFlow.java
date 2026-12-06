@@ -234,7 +234,7 @@ public class WaterFlow extends WaterAbility implements AddonAbility, ComboAbilit
 	@SuppressWarnings("deprecation")
 	@Override
 	public void progress() {
-		if (player.isDead() || !player.isOnline()) {
+		if (player.isDead() || !GeneralMethods.isOnline(player)) {
 			remove();
 			return;
 		}
@@ -435,7 +435,7 @@ public class WaterFlow extends WaterAbility implements AddonAbility, ComboAbilit
 
 	@Override
 	public void remove() {
-		if (player.isOnline() && cooldown > 0) {
+		if (GeneralMethods.isOnline(player) && cooldown > 0) {
 			bPlayer.addCooldown(this);
 		}
 		if (!frozen) {

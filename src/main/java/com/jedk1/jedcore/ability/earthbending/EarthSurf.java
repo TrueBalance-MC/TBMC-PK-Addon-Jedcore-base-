@@ -126,7 +126,7 @@ public class EarthSurf extends EarthAbility implements AddonAbility {
 	}
 
 	private boolean shouldRemove() {
-		if (player == null || player.isDead() || !player.isOnline()) return true;
+		if (player == null || player.isDead() || !GeneralMethods.isOnline(player)) return true;
 		if (!bPlayer.canBendIgnoreCooldowns(this)) return true;
 		if (!isEarthbendable(player, getBlockBeneath(player.getLocation().clone())) && !MaterialUtil.isTransparent(getBlockBeneath(player.getLocation().clone()))) return true;
 		if (durationEnabled && System.currentTimeMillis() > getStartTime() + duration) return true;
@@ -266,7 +266,7 @@ public class EarthSurf extends EarthAbility implements AddonAbility {
 	public void remove() {
 		this.flightHandler.removeInstance(player, this.getName());
 
-		if (cooldownEnabled && player.isOnline()) {
+		if (cooldownEnabled && GeneralMethods.isOnline(player)) {
 			long scaledCooldown = cooldown;
 
 			if (durationEnabled && duration > 0) {

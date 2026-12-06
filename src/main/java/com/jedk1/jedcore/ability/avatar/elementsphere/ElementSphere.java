@@ -197,7 +197,7 @@ public class ElementSphere extends AvatarAbility implements AddonAbility, MultiA
 	}
 
 	private boolean checkPlayerValidity() {
-		return !player.isDead() && player.isOnline() && world == player.getWorld() && !player.getGameMode().equals(GameMode.SPECTATOR);
+		return !player.isDead() && GeneralMethods.isOnline(player) && world == player.getWorld() && !player.getGameMode().equals(GameMode.SPECTATOR);
 	}
 
 	private boolean checkAbilityPrerequisites() {

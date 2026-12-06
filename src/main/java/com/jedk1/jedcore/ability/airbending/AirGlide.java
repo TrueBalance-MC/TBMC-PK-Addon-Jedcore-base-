@@ -69,7 +69,7 @@ public class AirGlide extends AirAbility implements AddonAbility {
 		if (this.progressing) {
 			update(time);
 		} else {
-			if (player.isDead() || !player.isOnline()) {
+			if (player.isDead() || !GeneralMethods.isOnline(player)) {
 				this.requireGround = false;
 				remove();
 				return;
@@ -94,7 +94,7 @@ public class AirGlide extends AirAbility implements AddonAbility {
 			return;
 		}
 
-		if (player.isDead() || !player.isOnline()) {
+		if (player.isDead() || !GeneralMethods.isOnline(player)) {
 			remove();
 			return;
 		}

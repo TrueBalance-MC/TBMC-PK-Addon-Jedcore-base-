@@ -130,6 +130,16 @@ public class JedCoreConfig {
 		config.addDefault("Abilities.Air.AirBlade.Collisions.FireBlastCharged.Enabled", true);
 		config.addDefault("Abilities.Air.AirBlade.Collisions.FireBlastCharged.RemoveFirst", true);
 		config.addDefault("Abilities.Air.AirBlade.Collisions.FireBlastCharged.RemoveSecond", false);
+		// TBMC: shields block AirBlade
+		config.addDefault("Abilities.Air.AirBlade.Collisions.FireShield.Enabled", true);
+		config.addDefault("Abilities.Air.AirBlade.Collisions.FireShield.RemoveFirst", true);
+		config.addDefault("Abilities.Air.AirBlade.Collisions.FireShield.RemoveSecond", false);
+		config.addDefault("Abilities.Air.AirBlade.Collisions.AirShield.Enabled", true);
+		config.addDefault("Abilities.Air.AirBlade.Collisions.AirShield.RemoveFirst", true);
+		config.addDefault("Abilities.Air.AirBlade.Collisions.AirShield.RemoveSecond", false);
+		config.addDefault("Abilities.Air.AirBlade.Collisions.SurgeWall.Enabled", true);
+		config.addDefault("Abilities.Air.AirBlade.Collisions.SurgeWall.RemoveFirst", true);
+		config.addDefault("Abilities.Air.AirBlade.Collisions.SurgeWall.RemoveSecond", false);
 		config.addDefault("Abilities.Air.AirBlade.BlockCutting.Enabled", true);
 		config.addDefault("Abilities.Air.AirBlade.BlockCutting.Revert", true);
 		config.addDefault("Abilities.Air.AirBlade.BlockCutting.RevertTime", 5000);
@@ -186,6 +196,16 @@ public class JedCoreConfig {
 		config.addDefault("Abilities.Air.AirPunch.Collisions.AirBlade.Enabled", true);
 		config.addDefault("Abilities.Air.AirPunch.Collisions.AirBlade.RemoveFirst", true);
 		config.addDefault("Abilities.Air.AirPunch.Collisions.AirBlade.RemoveSecond", false);
+		// TBMC: shields block AirPunch
+		config.addDefault("Abilities.Air.AirPunch.Collisions.FireShield.Enabled", true);
+		config.addDefault("Abilities.Air.AirPunch.Collisions.FireShield.RemoveFirst", true);
+		config.addDefault("Abilities.Air.AirPunch.Collisions.FireShield.RemoveSecond", false);
+		config.addDefault("Abilities.Air.AirPunch.Collisions.AirShield.Enabled", true);
+		config.addDefault("Abilities.Air.AirPunch.Collisions.AirShield.RemoveFirst", true);
+		config.addDefault("Abilities.Air.AirPunch.Collisions.AirShield.RemoveSecond", false);
+		config.addDefault("Abilities.Air.AirPunch.Collisions.SurgeWall.Enabled", true);
+		config.addDefault("Abilities.Air.AirPunch.Collisions.SurgeWall.RemoveFirst", true);
+		config.addDefault("Abilities.Air.AirPunch.Collisions.SurgeWall.RemoveSecond", false);
 		
 		config.addDefault("Abilities.Air.Meditate.Enabled", true);
 		config.addDefault("Abilities.Air.Meditate.Description", "Hold Sneak (Default: Shift) to start meditating. "
@@ -245,6 +265,16 @@ public class JedCoreConfig {
 		config.addDefault("Abilities.Air.SonicBlast.Cooldown", 6000);
 		config.addDefault("Abilities.Air.SonicBlast.EntityCollisionRadius", 1.3);
 		config.addDefault("Abilities.Air.SonicBlast.AbilityCollisionRadius", 1.3);
+		// TBMC: shields block SonicBlast
+		config.addDefault("Abilities.Air.SonicBlast.Collisions.FireShield.Enabled", true);
+		config.addDefault("Abilities.Air.SonicBlast.Collisions.FireShield.RemoveFirst", true);
+		config.addDefault("Abilities.Air.SonicBlast.Collisions.FireShield.RemoveSecond", false);
+		config.addDefault("Abilities.Air.SonicBlast.Collisions.AirShield.Enabled", true);
+		config.addDefault("Abilities.Air.SonicBlast.Collisions.AirShield.RemoveFirst", true);
+		config.addDefault("Abilities.Air.SonicBlast.Collisions.AirShield.RemoveSecond", false);
+		config.addDefault("Abilities.Air.SonicBlast.Collisions.SurgeWall.Enabled", true);
+		config.addDefault("Abilities.Air.SonicBlast.Collisions.SurgeWall.RemoveFirst", true);
+		config.addDefault("Abilities.Air.SonicBlast.Collisions.SurgeWall.RemoveSecond", false);
 		config.addDefault("Abilities.Air.SonicBlast.Range", 20);
 		config.addDefault("Abilities.Air.SonicBlast.ChargeSwapping", true);
 		config.addDefault("Abilities.Air.SonicBlast.Sound.Name", "ENTITY_GENERIC_EXPLODE");

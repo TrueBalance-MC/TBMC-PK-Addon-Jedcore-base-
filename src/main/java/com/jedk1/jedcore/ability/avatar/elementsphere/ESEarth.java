@@ -79,7 +79,7 @@ public class ESEarth extends AvatarAbility implements AddonAbility {
 
 	@Override
 	public void progress() {
-		if (player == null || !player.isOnline()) {
+		if (player == null || !GeneralMethods.isOnline(player)) {
 			tfb.remove();
 			remove();
 			return;

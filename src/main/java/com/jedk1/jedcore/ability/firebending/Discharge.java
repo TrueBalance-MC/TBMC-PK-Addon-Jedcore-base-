@@ -93,7 +93,7 @@ public class Discharge extends LightningAbility implements AddonAbility {
 	
 	@Override
 	public void progress() {
-		if (player.isDead() || !player.isOnline()) {
+		if (player.isDead() || !GeneralMethods.isOnline(player)) {
 			remove();
 			return;
 		}

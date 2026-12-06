@@ -112,7 +112,7 @@ public class Maelstrom extends WaterAbility implements AddonAbility, ComboAbilit
 
 	@Override
 	public void progress() {
-		if (player == null || !player.isOnline() || player.getWorld() != origin.getWorld()) {
+		if (player == null || !GeneralMethods.isOnline(player) || player.getWorld() != origin.getWorld()) {
 			remove();
 			return;
 		}

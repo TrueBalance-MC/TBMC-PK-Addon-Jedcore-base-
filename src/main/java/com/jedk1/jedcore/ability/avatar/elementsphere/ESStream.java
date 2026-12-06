@@ -137,7 +137,7 @@ public class ESStream extends AvatarAbility implements AddonAbility {
 	}
 
 	private boolean checkStreamValidity() {
-		return player != null && player.isOnline();
+		return player != null && GeneralMethods.isOnline(player);
 	}
 
 	private boolean checkStreamRangeAndProtection() {
